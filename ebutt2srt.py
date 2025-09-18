@@ -116,11 +116,12 @@ def format_output_timestamp(timestamp: dt.datetime) -> str:
     return f"{timestamp.strftime('%H:%M:%S')},{timestamp.microsecond/1000:03.0f}"
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="Convert subtitles in EBU-TT xml format to srt.")
     parser.add_argument("inputfile", help="Input xml file.")
     args = parser.parse_args()
     convert_ebutt_to_srt(args.inputfile)
 
 
-
+if __name__ == "__main__":
+    main()
